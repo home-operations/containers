@@ -62,7 +62,7 @@ RUN \
         unzip \
         xz
 
-COPY --from=ghcr.io/alexxit/go2rtc:1.9.15@sha256:e098de5c2f8040dc3d4784ed2d5cfdac3b0979f9349afe587ef6a670a14b9f4d /usr/local/bin/go2rtc /bin/go2rtc
+COPY --from=ghcr.io/alexxit/go2rtc:1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f /usr/local/bin/go2rtc /bin/go2rtc
 
 ARG VERSION
 RUN \
