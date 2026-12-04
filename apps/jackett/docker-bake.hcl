@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Jackett/Jackett
-  default = "v0.25.84"
+  default = "v0.25.89"
 }
 
 variable "SOURCE" {
