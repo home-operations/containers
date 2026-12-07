@@ -4,7 +4,7 @@ min_version = "2026.11.1"
 experimental = true
 
 [tools]
-gh = "2.106.0"
+gh = "2.106.1"
 "github:immanuwell/dockerfile-roast" = "1.8.0"
 go = "1.27.4"
 jq = "1.8.2"
