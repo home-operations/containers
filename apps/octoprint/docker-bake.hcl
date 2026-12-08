@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=OctoPrint
-  default = "2.0.2"
+  default = "2.0.3"
 }
 
 variable "SOURCE" {
