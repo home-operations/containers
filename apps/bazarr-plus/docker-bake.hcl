@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=LavX/bazarr
-  default = "v2.7.2"
+  default = "v2.8.0"
 }
 
 variable "SOURCE" {
