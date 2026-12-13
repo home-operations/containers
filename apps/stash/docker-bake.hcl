@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=stashapp/stash
-  default = "v0.32.0"
+  default = "v0.32.1"
 }
 
 variable "SOURCE" {
