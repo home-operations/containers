@@ -35,11 +35,6 @@
       format: "json",
       transformTemplates: ['{"releases":[{"version": $[0].version}]}'],
     },
-    "servarr-nightly": {
-      defaultRegistryUrlTemplate: "https://{{packageName}}.servarr.com/v1/update/nightly/changes?os=linux&runtime=netcore",
-      format: "json",
-      transformTemplates: ['{"releases":[{"version": $[0].version}]}'],
-    },
     "sonarr-develop": {
       defaultRegistryUrlTemplate: "https://services.sonarr.tv/v1/update/develop/changes?os=linux&runtime=netcore&version=5.0",
       format: "json",
@@ -87,6 +82,14 @@
       matchDepNames: ["opentofu/opentofu"],
       automerge: true,
       ignoreTests: false,
+    },
+    {
+      description: [
+        "Allow Whisparr Develop Builds, which upstream marks as GitHub prereleases. Without this, Renovate only takes unstable updates within the same major.minor.patch.",
+      ],
+      matchDatasources: ["github-releases"],
+      matchPackageNames: ["Whisparr/Whisparr"],
+      ignoreUnstable: false,
     },
     {
       description: ["Allowed Ubuntu Version for Base Images"],
