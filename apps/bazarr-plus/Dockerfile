@@ -7,8 +7,11 @@ WORKDIR /build
 ADD https://github.com/LavX/bazarr/archive/refs/tags/${VERSION}.tar.gz /tmp/source.tar.gz
 
 RUN tar xzf /tmp/source.tar.gz --strip-components=1 \
-    && npm ci --prefix frontend \
-    && npm run build --prefix frontend
+    && npm install --global corepack \
+    && corepack enable \
+    && cd frontend \
+    && pnpm install --frozen-lockfile \
+    && pnpm run build
 
 FROM docker.io/library/rust:1.100-slim-trixie AS alass
 # renovate: datasource=crate depName=alass-cli
@@ -60,7 +63,7 @@ RUN \
         libpq-dev \
         libxml2-dev \
         libxslt1-dev \
-    && sed -i '/Pillow>/s/ --only-binary=Pillow//; /Pillow>/a --only-binary=Pillow' /tmp/requirements.txt \
+    && sed -i -E 's/^([^#].*) (--only-binary=\S+)$/\1\n\2/' /tmp/requirements.txt \
     && pip install uv \
     && uv pip install \
         --requirement /tmp/requirements.txt \
