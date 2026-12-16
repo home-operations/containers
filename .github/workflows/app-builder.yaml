@@ -364,7 +364,7 @@ jobs:
 
       - if: ${{ contains(needs.*.result, 'failure') }}
         name: Send Discord Webhook
-        uses: sarisia/actions-status-discord@b80126106271d3a17647371ded5879bdd5b73a7f # v1.16.2
+        uses: sarisia/actions-status-discord@485f8b89deae0f74947707ce06b866d96b11cbe9 # v1.17.0
         with:
           color: "0xFF0000"
           description: |
