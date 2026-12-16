@@ -32,9 +32,6 @@ RUN \
         nano \
         tzdata \
     && \
-    apk add --no-cache --repository="https://dl-cdn.alpinelinux.org/alpine/edge/testing/" \
-        par2cmdline-turbo \
-    && \
     apk add --no-cache --virtual=.build-deps \
         build-base \
         cargo \
