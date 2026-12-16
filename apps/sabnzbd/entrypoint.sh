@@ -17,6 +17,7 @@ fi
 [[ -n "${SABNZBD__HOST_WHITELIST_ENTRIES}" ]] && sed -i -e "s|^host_whitelist *=.*$|host_whitelist = ${HOSTNAME:-sabnzbd}, ${SABNZBD__HOST_WHITELIST_ENTRIES}|g" /config/sabnzbd.ini
 [[ -n "${SABNZBD__LOCAL_RANGES_ENTRIES}" ]] && sed -i -e "s|^local_ranges *=.*$|local_ranges = ${SABNZBD__LOCAL_RANGES_ENTRIES}|g" /config/sabnzbd.ini
 [[ -n "${SABNZBD__VERIFY_XFF_HEADER}" ]] && sed -i -e "s|^verify_xff_header *=.*$|verify_xff_header = ${SABNZBD__VERIFY_XFF_HEADER}|g" /config/sabnzbd.ini
+[[ -n "${SABNZBD__XFF_TRUSTED_HOSTS}" ]] && sed -i -e "s|^xff_trusted_hosts *=.*$|xff_trusted_hosts = ${SABNZBD__XFF_TRUSTED_HOSTS}|g" /config/sabnzbd.ini
 
 exec \
     /usr/local/bin/python \
