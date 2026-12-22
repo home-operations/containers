@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=custom.servarr-develop depName=prowlarr versioning=loose
-  default = "3.2.0.5840"
+  default = "3.2.1.5871"
 }
 
 variable "SOURCE" {
