@@ -13,7 +13,7 @@ RUN tar xzf /tmp/source.tar.gz --strip-components=1 \
     && pnpm install --frozen-lockfile \
     && pnpm run build
 
-FROM docker.io/library/rust:1.100-slim-trixie AS alass
+FROM docker.io/library/rust:1.101-slim-trixie AS alass
 # renovate: datasource=crate depName=alass-cli
 ARG ALASS_CLI_VERSION=2.0.0
 
