@@ -6,10 +6,12 @@ FROM ghcr.io/silo-server/silo-server:${VERSION} AS upstream
 
 # Separate stage to strip debug symbols, saves 55MB
 FROM docker.io/library/debian:trixie-slim AS binaries
-COPY --from=upstream /usr/local/bin/silo /usr/local/bin/node /out/
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends binutils catatonit \
-    && strip --strip-unneeded /out/*
+    && apt-get install -y --no-install-recommends binutils catatonit
+RUN --mount=from=upstream,target=/upstream \
+    mkdir /out \
+    && strip --strip-unneeded -o /out/node /upstream/usr/local/bin/node \
+    && strip --strip-unneeded -o /out/silo /upstream/usr/local/bin/silo
 
 # Keep debian version inline with upstream
 FROM docker.io/library/debian:trixie-slim
@@ -22,24 +24,28 @@ ENV \
 
 USER root
 
-# Shared libraries, with the VA-API, Vulkan and OpenCL drivers
-COPY --from=upstream --parents --exclude=**/perl* --exclude=**/systemd \
+# --link keeps each layer reusable when an earlier one changes, so updates download less
+
+# Shared libraries, with the VA-API, Vulkan and OpenCL drivers.
+# Nothing here links ICU, libperl, libhwy_contrib or jemalloc.
+COPY --link --from=upstream --parents --exclude=**/perl* --exclude=**/systemd \
+    --exclude=**/libicu* --exclude=**/libperl* --exclude=**/libhwy_contrib* --exclude=**/libjemalloc* \
     /usr/lib/*-linux-gnu \
     /
 
 # libvips and Intel's OpenCL compilers.
 # libopencl-clang.so and libopencl-clang.so.14 are the same, only copy libopencl-clang.so
-COPY --from=upstream --exclude=libopencl-clang.so.* --exclude=node_modules /usr/local/lib/ /usr/local/lib/
+COPY --link --from=upstream --exclude=libopencl-clang.so.* --exclude=node_modules /usr/local/lib/ /usr/local/lib/
 
 # FFmpeg, subtitle fonts, and Node.js to install Jellyfin Web for Compat.
-COPY --from=upstream --parents /opt/silo-ffmpeg /
-COPY --from=upstream --parents /usr/share/fonts /
-COPY --from=upstream --parents /usr/local/lib/node_modules /
-COPY --from=binaries /out/node /usr/local/bin/node
-COPY --from=binaries /usr/bin/catatonit /usr/bin/catatonit
+COPY --link --from=upstream --parents /opt/silo-ffmpeg /
+COPY --link --from=upstream --parents /usr/share/fonts /
+COPY --link --from=upstream --parents /usr/local/lib/node_modules /
+COPY --link --from=binaries /out/node /usr/local/bin/node
+COPY --link --from=binaries /usr/bin/catatonit /usr/bin/catatonit
 
 # Data and configuration of the libraries
-COPY --from=upstream --parents \
+COPY --link --from=upstream --parents \
     /etc/OpenCL* \
     /etc/fonts \
     /etc/ld.so.conf.d/silo*.conf \
@@ -56,7 +62,9 @@ COPY --from=upstream --parents \
     /
 
 # OCR for subtitles, database backups, and git and npm to install Jellyfin Web
-COPY --from=upstream --parents \
+COPY --link --from=upstream --parents \
+    --exclude=**/git-daemon --exclude=**/git-http-backend --exclude=**/git-http-push \
+    --exclude=**/git-imap-send --exclude=**/git-shell --exclude=**/scalar \
     /usr/bin/git \
     /usr/bin/tesseract \
     /usr/lib/git-core \
@@ -76,8 +84,8 @@ RUN ldconfig \
     && install -d -o nobody -g nogroup /config \
     && ln -s /config /var/lib/silo
 
-COPY --from=upstream /usr/share/silo /usr/share/silo
-COPY --from=binaries /out/silo /usr/local/bin/silo
+COPY --link --from=upstream /usr/share/silo /usr/share/silo
+COPY --link --from=binaries /out/silo /usr/local/bin/silo
 
 COPY . /
 
