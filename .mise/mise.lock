@@ -156,26 +156,26 @@ checksum = "sha256:61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [[tools.regctl]]
-version = "0.12.0"
+version = "0.12.1"
 backend = "aqua:regclient/regclient/regctl"
-specifiers = ["0.12.0"]
+specifiers = ["0.12.1"]
 
 [tools.regctl."platforms.linux-arm64"]
-checksum = "sha256:e9fff169d2e659241f04d385306d1c2bf057d2e0de607367c9f7506c9787014d"
-url = "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-arm64"
-url_api = "https://api.github.com/repos/regclient/regclient/releases/assets/829311651"
+checksum = "sha256:b26f2e3dfee27037291766f2b43ad5f7d83f2799bc8829e35b3899ea91f4b3ad"
+url = "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-linux-arm64"
+url_api = "https://api.github.com/repos/regclient/regclient/releases/assets/948700577"
 provenance = "cosign"
 
 [tools.regctl."platforms.linux-x64"]
-checksum = "sha256:5d29de7d03b04b50e03d7504bf57430d0d0cb434ffa126989b09960f1b0180e4"
-url = "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64"
-url_api = "https://api.github.com/repos/regclient/regclient/releases/assets/829311633"
+checksum = "sha256:8dce4cda2c628b0eda89665f7dbaf7fbbeeef0a9cd4b248a31d310ecad447fe6"
+url = "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-linux-amd64"
+url_api = "https://api.github.com/repos/regclient/regclient/releases/assets/948700551"
 provenance = "cosign"
 
 [tools.regctl."platforms.macos-arm64"]
-checksum = "sha256:6001ea1a5e34eaf55bb23be2814e5c051faba4d490398b0ccf87558256edaf94"
-url = "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-darwin-arm64"
-url_api = "https://api.github.com/repos/regclient/regclient/releases/assets/829311711"
+checksum = "sha256:99c705ee27a8efedda3563252348c220562343c46d994505bf8b1a44018620f9"
+url = "https://github.com/regclient/regclient/releases/download/v0.12.1/regctl-darwin-arm64"
+url_api = "https://api.github.com/repos/regclient/regclient/releases/assets/948700464"
 provenance = "cosign"
 
 [[tools.shellcheck]]
