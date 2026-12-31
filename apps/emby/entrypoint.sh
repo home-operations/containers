@@ -2,9 +2,9 @@
 
 export APP_DIR="/app/emby"
 
-export AMDGPU_IDS="${APP_DIR}/extra/share/libdrm/amdgpu.ids"
+export AMDGPU_IDS_PATH="${APP_DIR}/share/libdrm/amdgpu.ids"
 export FONTCONFIG_PATH="${APP_DIR}/etc/fonts"
-export OCL_ICD_VENDORS="${APP_DIR}/extra/etc/OpenCL/vendors"
+export OCL_ICD_VENDORS="${APP_DIR}/etc/OpenCL/vendors"
 export PCI_IDS_PATH="${APP_DIR}/share/hwdata/pci.ids"
 export SSL_CERT_FILE="${APP_DIR}/etc/ssl/certs/ca-certificates.crt"
 if [ -d "/lib/x86_64-linux-gnu" ]; then
@@ -14,7 +14,7 @@ export HOME="/config"
 
 exec \
     env --chdir="${APP_DIR}" \
-        LD_LIBRARY_PATH="${APP_DIR}/lib:${APP_DIR}/extra/lib" \
+        LD_LIBRARY_PATH="${APP_DIR}/lib" \
         "${APP_DIR}/system/EmbyServer" \
             -programdata /config \
             -ffdetect "${APP_DIR}/bin/ffdetect" \
