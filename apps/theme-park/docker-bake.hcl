@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=themepark-dev/theme.park
-  default = "1.24.1"
+  default = "1.25.0"
 }
 
 variable "SOURCE" {
