@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/silo-server/silo-server
-  default = "0.24.3"
+  default = "0.24.4"
 }
 
 variable "SOURCE" {
