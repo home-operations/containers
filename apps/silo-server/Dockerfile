@@ -45,7 +45,9 @@ COPY --link --from=binaries /out/node /usr/local/bin/node
 COPY --link --from=binaries /usr/bin/catatonit /usr/bin/catatonit
 
 # Data and configuration of the libraries
+# The snakeoil certificate is for upstream's bundled PostgreSQL server, and changes in each release.
 COPY --link --from=upstream --parents \
+    --exclude=**/*snakeoil* \
     /etc/OpenCL* \
     /etc/fonts \
     /etc/ld.so.conf.d/silo*.conf \
@@ -84,13 +86,13 @@ RUN ldconfig \
     && install -d -o nobody -g nogroup /config \
     && ln -s /config /var/lib/silo
 
+# WORKDIR above the files that change in each release so the builder doesn't unpack every layer.
+WORKDIR /config
+
 COPY --link --from=upstream /usr/share/silo /usr/share/silo
 COPY --link --from=binaries /out/silo /usr/local/bin/silo
 
-COPY . /
-
 USER nobody:nogroup
-WORKDIR /config
 VOLUME ["/config"]
 
 ENTRYPOINT ["/usr/bin/catatonit", "--", "/usr/local/bin/silo"]
